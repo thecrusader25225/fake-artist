@@ -1,0 +1,3 @@
+# Optional: set a long random value to protect the AI-agent polling/action endpoints.
+# If set, send it as X-Agent-Key from the model server.
+AGENT_API_KEY="replace-with-a-long-random-secret"

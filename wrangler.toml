@@ -1,0 +1,20 @@
+name = "fake-artist-game"
+main = "src/worker.ts"
+compatibility_date = "2026-12-20"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/health", "/ws/*"]
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "RoomDurableObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomDurableObject"]
+
+[vars]
+APP_VERSION = "1.1.0"
